@@ -1,0 +1,72 @@
+import java.util.HashMap;
+import java.util.Map;
+
+public class UC6 {
+    
+    public static Map<Character, String[]> createCharacterPatterns() {
+        Map<Character, String[]> patterns = new HashMap<>();
+        
+        String[] oPattern = {
+            "  ***   ",
+            " *   *  ",
+            " *   *  ",
+            " *   *  ",
+            " *   *  ",
+            " *   *  ",
+            "  ***   "
+        };
+        
+        String[] pPattern = {
+            " *****  ",
+            " *   *  ",
+            " *   *  ",
+            " *****  ",
+            " *      ",
+            " *      ",
+            " *      "
+        };
+        
+        String[] sPattern = {
+            "  ***   ",
+            " *   *  ",
+            " *      ",
+            "  ***   ",
+            "     *  ",
+            " *   *  ",
+            "  ***   "
+        };
+        
+        patterns.put('O', oPattern);
+        patterns.put('P', pPattern);
+        patterns.put('S', sPattern);
+        
+        return patterns;
+    }
+    
+    public static void printBannerMessage(String message, Map<Character, String[]> patterns) {
+        StringBuilder[] lines = new StringBuilder[7];
+        
+        for (int i = 0; i < 7; i++) {
+            lines[i] = new StringBuilder();
+        }
+        
+        for (char ch : message.toCharArray()) {
+            String[] pattern = patterns.get(ch);
+            if (pattern != null) {
+                for (int i = 0; i < 7; i++) {
+                    lines[i].append(pattern[i]);
+                }
+            }
+        }
+        
+        for (StringBuilder line : lines) {
+            System.out.println(line.toString());
+        }
+    }
+    
+    public static void main(String[] args) {
+        Map<Character, String[]> characterPatterns = createCharacterPatterns();
+        String message = "OOPS";
+        printBannerMessage(message, characterPatterns);
+    }
+}
